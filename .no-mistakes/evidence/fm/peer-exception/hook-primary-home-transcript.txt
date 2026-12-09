@@ -1,0 +1,26 @@
+# Primary home = disposable plain clone at 28c1f01d no-mistakes(review): drop ListAgents peer exception; only SendMessage allowed
+# Hook command copied verbatim from .claude/settings.json PreToolUse matcher '.*'; FM_HOME unset (defaults to the home)
+== A. no config/peer-firstmates
+SendMessage -> bridge:session_01PEERabc                  exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+== B. config/peer-firstmates:
+   | # peer first mates, one per machine
+   | bridge:session_01PEERabc laptop-firstmate
+SendMessage -> bridge:session_01PEERabc (listed)         exit=0 ALLOW
+SendMessage -> bridge:session_99OTHER (unlisted)         exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+SendMessage -> laptop-firstmate (label/name)             exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+SendMessage -> bridge:session_01PEERab (prefix)          exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+SendMessage -> BRIDGE:session_01PEERabc (case)           exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+SendMessage -> team-lead (in-session teammate)           exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+ListAgents (peer listed)                                 exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+Agent (peer listed)                                      exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+Task (peer listed)                                       exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+RemoteTrigger to listed peer address                     exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+Workflow (peer listed)                                   exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+Bash (ordinary tool)                                     exit=0 ALLOW
+== C. malformed peer file (second line is not an address)
+SendMessage -> bridge:session_01PEERabc                  exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+== D. peer file lists only a self-chosen name
+SendMessage -> laptop-firstmate                          exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools
+
+# BASELINE (before change): plain clone at b9f97fa5 perf(bin): fast-path the cd and subagent PreToolUse guards (#6607), same peer file
+SendMessage -> bridge:session_01PEERabc (listed)         exit=2 DENY: [subagent-dispatch] the firstmate primary dispatches through the fleet, not the harness's own delegation tools

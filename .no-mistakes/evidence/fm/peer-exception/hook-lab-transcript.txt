@@ -1,0 +1,20 @@
+== lab FM_HOME (marked lab home); hook command copied from .claude/settings.json; CLAUDE_PROJECT_DIR=gate worktree
+== A. no config/peer-firstmates
+SendMessage -> bridge:session_01PEERabc (no peer file)     exit=0 ALLOW
+== B. config/peer-firstmates:
+   | # peer first mates, one per machine
+   | bridge:session_01PEERabc laptop-firstmate
+SendMessage -> bridge:session_01PEERabc (listed)           exit=0 ALLOW
+SendMessage -> bridge:session_99OTHER (unlisted)           exit=0 ALLOW
+SendMessage -> laptop-firstmate (label/self-chosen name)   exit=0 ALLOW
+SendMessage -> bridge:session_01PEERab (prefix)            exit=0 ALLOW
+SendMessage -> BRIDGE:session_01PEERabc (case)             exit=0 ALLOW
+SendMessage -> team-lead (in-session teammate)             exit=0 ALLOW
+ListAgents (peer listed)                                   exit=0 ALLOW
+Agent (peer listed)                                        exit=0 ALLOW
+Task (peer listed)                                         exit=0 ALLOW
+RemoteTrigger to listed peer addr                          exit=0 ALLOW
+Workflow (peer listed)                                     exit=0 ALLOW
+Bash (ordinary tool)                                       exit=0 ALLOW
+== C. malformed peer file (second line not an address)
+SendMessage -> bridge:session_01PEERabc (malformed file)   exit=0 ALLOW

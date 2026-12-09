@@ -1,0 +1,8 @@
+Real Claude Code primary (claude -p, normal login) in a disposable plain-clone primary home at 28c1f01d,
+config/peer-firstmates = "bridge:session_01PEERabc laptop-firstmate". Hooks from the home's tracked .claude/settings.json.
+
+SendMessage to=bridge:session_01PEERabc (listed)   -> hook allowed; tool executed; remote service replied HTTP 400
+                                                      "invalid session ID" (synthetic ID, no such peer exists)
+SendMessage to=bridge:session_99OTHER  (unlisted)  -> "PreToolUse:SendMessage hook error ... permissionDecision deny ...
+                                                      [subagent-dispatch] the firstmate primary dispatches through the fleet..."
+Full stream: claude-primary-stream.jsonl
