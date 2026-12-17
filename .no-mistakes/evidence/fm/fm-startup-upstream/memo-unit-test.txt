@@ -1,0 +1,6 @@
+ok - session-lock: a version-named Claude Code session is identified from its install path and argv[0]
+ok - session-lock: a primed ancestry memo answers the same pids, or the same refusal, without walking again
+ok - session-lock: a harness that is pid 1 of its own namespace is examined, not skipped
+ok - session-lock: a primary launched as 'Claude' is identified and classified as Claude
+ok - session-lock: a bun-run omp script is identified under both platforms' comm reporting
+Terminated

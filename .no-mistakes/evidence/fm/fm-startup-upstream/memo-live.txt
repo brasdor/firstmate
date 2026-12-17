@@ -1,0 +1,9 @@
+host: MINGW64_NT-10.0-26200 bash 5.2.37(1)-release pid 1919
+unprimed walk:     rc=0 pids=[win:28388] 4906 ms
+unprimed public:   rc=0 pids=[win:28388] 5285 ms
+unprimed anchor:   rc=0 anchor=win:28388 5926 ms
+prime:             4824 ms
+primed x2+anchor:  rc=0/0/0 pids=[win:28388] anchor=win:28388 1069 ms total
+RESULT: primed answers identical to unprimed walk
+child with forged memo owned by parent pid: rc=0 pids=[win:28388]
+ADVERSARIAL: child re-walked its own ancestry (no 99999)

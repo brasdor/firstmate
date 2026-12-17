@@ -1,0 +1,4 @@
+base acquire: rc=0 walks=2 ps_calls=52 wall=64389041ms(traced) out='lock acquired: harness pid win:28388' .lock='win:28388'
+base reacquire: rc=0 walks=2 ps_calls=52 wall=50492769ms(traced) out='lock acquired: harness pid win:28388' .lock='win:28388'
+new acquire: rc=0 walks=1 ps_calls=27 wall=46012988ms(traced) out='lock acquired: harness pid win:28388' .lock='win:28388'
+new reacquire: rc=0 walks=1 ps_calls=27 wall=34867538ms(traced) out='lock acquired: harness pid win:28388' .lock='win:28388'

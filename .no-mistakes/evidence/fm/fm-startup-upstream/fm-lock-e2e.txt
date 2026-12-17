@@ -1,0 +1,12 @@
+round1 base acquire: rc=0 27525 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round1 base reacquire: rc=0 23497 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round1 base status: lock: held by live harness pid win:28388
+round1 new acquire: rc=0 33227 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round1 new reacquire: rc=0 32641 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round1 new status: lock: held by live harness pid win:28388
+round2 base acquire: rc=0 19504 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round2 base reacquire: rc=0 87998 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round2 base status: lock: held by live harness pid win:28388
+round2 new acquire: rc=0 37554 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round2 new reacquire: rc=0 62207 ms | out: lock acquired: harness pid win:28388 | .lock: win:28388 
+round2 new status: lock: held by live harness pid win:28388

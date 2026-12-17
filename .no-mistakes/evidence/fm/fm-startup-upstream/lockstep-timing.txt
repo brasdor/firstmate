@@ -1,0 +1,2 @@
+base: start->claim-lock wait = 10.8 s; ps calls before claim = 33; me=win:28388
+new: start->claim-lock wait = 10.1 s; ps calls before claim = 33; me=win:28388
